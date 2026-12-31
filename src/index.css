@@ -26,7 +26,6 @@
   button, select, summary, input[type='checkbox'], label:has(input[type='checkbox']) { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--color-lake-deep); outline-offset: 3px; }
   .on-dark :focus-visible { outline-color: var(--color-snow); }
-  #marina :focus-visible, #marina :has(> :focus-visible) { outline-color: var(--color-ink); }
   section:focus, [tabindex='-1']:focus { outline: none; }
 }
 

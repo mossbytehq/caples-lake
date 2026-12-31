@@ -61,9 +61,9 @@ export function Marina() {
   const [hours, setHours] = useState<number>(4)
   const i = rentalHours.findIndex((h) => h === hours)
   return (
-    <section id="marina" className="bg-lake text-ink">
+    <section id="marina" className="bg-snow">
       <div className="grid lg:grid-cols-2">
-        <figure className="relative h-80 sm:h-[28rem] lg:sticky lg:top-[4.5rem] lg:h-[calc(100svh-4.5rem)]">
+        <figure className="relative h-80 bg-mist sm:h-[28rem] lg:sticky lg:top-[4.5rem] lg:h-[calc(100svh-4.5rem)]">
           <Photo name="kayaks" widths={[900, 1800]} ratio={[1800, 1200]} sizes="(min-width: 64rem) 90vw, 100vw" alt="Yellow and orange kayaks lined up on a lake beach below bare mountains" className="absolute inset-0 h-full w-full object-cover object-[68%_100%]" />
           <figcaption className="absolute bottom-0 left-0 m-4 max-w-[80%] rounded bg-forest-deep px-3 py-1.5 text-sm leading-snug text-snow">Illustrative photo: June Lake, California. Not Caples Lake Resort.</figcaption>
         </figure>
@@ -75,9 +75,9 @@ export function Marina() {
           </div>
           <ul className="mt-5" aria-live="polite">
             {rentals.map((r) => (
-              <li key={r.name} className="flex items-baseline justify-between gap-4 border-b border-ink/30 py-3">
+              <li key={r.name} className="flex items-baseline justify-between gap-4 border-b border-ink/15 py-3">
                 <span className="min-w-0"><span className="font-semibold">{r.name}</span><span className="block text-[0.95rem]">{r.seats}</span></span>
-                <span className="font-serif text-2xl tabular-nums">${r.prices[i]}</span>
+                <span className="font-serif text-2xl tabular-nums text-forest">${r.prices[i]}</span>
               </li>
             ))}
           </ul>
