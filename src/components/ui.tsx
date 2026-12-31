@@ -29,14 +29,19 @@ export function Segmented<T extends string | number>({ legend, name, value, opti
   return (
     <fieldset className="min-w-0">
       <legend className={hideLegend ? 'sr-only' : 'label'}>{legend}</legend>
-      <div className={`flex w-full rounded-lg border p-1 ${dark ? 'border-snow/40' : 'border-soft/60 bg-white text-ink'}`}>
+      <div className={`relative flex w-full rounded-lg border p-1 ${dark ? 'border-snow/40' : 'border-soft/60 bg-white text-ink'}`}>
+        <span
+          aria-hidden="true"
+          className={`absolute inset-y-1 left-1 rounded-md transition-[translate] duration-300 ease-out ${dark ? 'bg-snow' : 'bg-forest'}`}
+          style={{ width: `calc((100% - 0.5rem) / ${options.length})`, translate: `${options.findIndex((o) => o.value === value) * 100}%` }}
+        />
         {options.map((o) => (
           <label
             key={o.value}
-            className={`relative flex min-h-10 flex-1 cursor-pointer items-center justify-center rounded-md px-2.5 text-center text-[0.95rem] font-semibold leading-tight transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 ${
+            className={`relative flex min-h-10 min-w-0 flex-1 basis-0 cursor-pointer items-center justify-center rounded-md px-1.5 text-center text-[0.95rem] font-semibold leading-tight transition-colors duration-300 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 ${
               dark
-                ? 'text-snow has-[:focus-visible]:outline-snow has-[:checked]:bg-snow has-[:checked]:text-forest'
-                : 'text-ink has-[:focus-visible]:outline-lake-deep has-[:checked]:bg-forest has-[:checked]:text-snow'
+                ? 'text-snow has-[:focus-visible]:outline-snow has-[:checked]:text-forest'
+                : 'text-ink has-[:focus-visible]:outline-lake-deep has-[:checked]:text-snow'
             }`}
           >
             <input
@@ -58,13 +63,13 @@ export function Segmented<T extends string | number>({ legend, name, value, opti
 export function Stepper({ label, value, min, max, onChange }: {
   label: string; value: number; min: number; max: number; onChange: (n: number) => void
 }) {
-  const btn = 'grid h-11 w-11 shrink-0 place-items-center rounded-md text-xl font-semibold text-forest hover:bg-mist disabled:opacity-35 disabled:hover:bg-transparent'
+  const btn = 'grid h-11 w-11 shrink-0 place-items-center rounded-md text-xl font-semibold text-forest transition-[background-color,scale] duration-200 hover:bg-mist active:scale-90 disabled:opacity-35 disabled:hover:bg-transparent'
   return (
     <div role="group" aria-label={label}>
       <span className="label" aria-hidden="true">{label}</span>
       <div className="flex min-h-12 items-center justify-between rounded-lg border border-soft/60 bg-white px-0.5">
         <button type="button" className={btn} aria-label={`Fewer ${label.toLowerCase()}`} disabled={value <= min} onClick={() => onChange(value - 1)}>−</button>
-        <output className="font-semibold tabular-nums" aria-live="polite">{value}</output>
+        <output className="font-semibold tabular-nums" aria-live="polite"><span key={value} className="swap">{value}</span></output>
         <button type="button" className={btn} aria-label={`More ${label.toLowerCase()}`} disabled={value >= max} onClick={() => onChange(value + 1)}>+</button>
       </div>
     </div>

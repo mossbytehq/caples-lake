@@ -29,7 +29,7 @@ export function Header() {
         </a>
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {links.map(([label, href]) => (
-            <a key={href} href={href} className="py-2 font-medium underline-offset-8 hover:underline">{label}</a>
+            <a key={href} href={href} className="nav-link py-2 font-medium">{label}</a>
           ))}
           <a href="#request" className="btn btn-forest">Request a stay</a>
         </nav>

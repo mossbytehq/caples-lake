@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { contact, units } from '../data/resort'
 import { evaluate, formatDate, nightsOf, type Stay } from '../lib/stay'
+import { Select } from './Select'
 import { StayFields } from './StayFields'
 
 export function RequestStay({ stay, patch }: { stay: Stay; patch: (p: Partial<Stay>) => void }) {
@@ -48,7 +49,7 @@ export function RequestStay({ stay, patch }: { stay: Stay; patch: (p: Partial<St
 
         <div className="min-w-0 rounded-2xl bg-snow p-5 text-ink sm:p-8 [&_:focus-visible]:outline-lake-deep">
           {reviewing ? (
-            <div ref={review} tabIndex={-1} aria-labelledby="review-title">
+            <div ref={review} className="rise" tabIndex={-1} aria-labelledby="review-title">
               <h3 id="review-title" className="!text-3xl">Your request summary</h3>
               <dl className="mt-5">
                 {rows.map(([k, v]) => <div key={k} className="grid gap-x-4 border-t border-ink/15 py-3 sm:grid-cols-[8.500rem_minmax(0,1fr)]"><dt className="text-soft">{k}</dt><dd className="min-w-0 whitespace-pre-wrap break-words font-medium">{v}</dd></div>)}
@@ -63,25 +64,26 @@ export function RequestStay({ stay, patch }: { stay: Stay; patch: (p: Partial<St
               <button type="button" className="btn btn-forest mt-5" onClick={() => show(false)}>Edit details</button>
             </div>
           ) : (
-            <form ref={form} tabIndex={-1} noValidate aria-label="Request a stay demo" onSubmit={(e) => {
+            <form ref={form} className={moved.current ? 'rise' : undefined} tabIndex={-1} noValidate aria-label="Request a stay demo" onSubmit={(e) => {
               e.preventDefault()
               if (!nights) { setError(true); document.getElementById(stay.checkIn ? 'request-out' : 'request-in')?.focus(); return }
               setError(false); show(true)
             }}>
               <div className="grid grid-cols-1 gap-x-4 gap-y-5 min-[380px]:grid-cols-2"><StayFields id="request" stay={stay} patch={(p) => { setError(false); patch(p) }} /></div>
-              {error && <p role="alert" className="mt-3 font-semibold text-[#8c2f1f]">Choose a check-in and checkout date to see your summary.</p>}
+              {error && <p role="alert" className="rise mt-3 font-semibold text-[#8c2f1f]">Choose a check-in and checkout date to see your summary.</p>}
               <div className="mt-5">
-                <label className="label" htmlFor="request-unit">Preferred accommodation</label>
-                <select id="request-unit" className="field select" value={stay.unitId} onChange={(e) => patch({ unitId: e.target.value })}>
-                  <option value="">{fallback}</option>
-                  {(['cabin', 'room'] as const).map((kind) => (
-                    <optgroup key={kind} label={kind === 'cabin' ? 'Cabins' : 'Lodge rooms'}>
-                      {units.filter((u) => u.kind === kind).map((u) => (
-                        <option key={u.id} value={u.id}>{u.name}{u.maxGuests ? `, up to ${u.maxGuests} guests` : ''}</option>
-                      ))}
-                    </optgroup>
-                  ))}
-                </select>
+                <Select
+                  id="request-unit" label="Preferred accommodation" value={stay.unitId} onChange={(unitId) => patch({ unitId })}
+                  groups={[
+                    { choices: [{ value: '', label: fallback }] },
+                    ...(['cabin', 'room'] as const).map((kind) => ({
+                      label: kind === 'cabin' ? 'Cabins' : 'Lodge rooms',
+                      choices: units.filter((u) => u.kind === kind).map((u) => ({
+                        value: u.id, label: u.name, detail: u.maxGuests ? `Up to ${u.maxGuests} guests` : 'Ask the resort',
+                      })),
+                    })),
+                  ]}
+                />
               </div>
               <label className="mt-5 flex min-h-11 items-start gap-3 font-semibold">
                 <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-forest" checked={stay.shortGap} onChange={(e) => patch({ shortGap: e.target.checked })} />

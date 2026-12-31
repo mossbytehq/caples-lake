@@ -17,7 +17,7 @@ export function Hero({ season, setSeason }: { season: Season; setSeason: (s: Sea
       ))}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#11240d]/90 via-[#11240d]/45 to-transparent" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#11240d]/65 via-[#11240d]/25 to-transparent" />
-      <div className="wrap pb-8 pt-40 sm:pb-10">
+      <div className="hero-in wrap pb-8 pt-40 sm:pb-10">
         <h1 className="max-w-[13ch] text-[clamp(2.9rem,1.8rem+4.4vw,5.5rem)] leading-[0.97] tracking-[-0.025em]">
           Your escape to the California Alps.
         </h1>
@@ -44,7 +44,7 @@ export function SeasonNotice({ season }: { season: Season }) {
   const winter = season === 'winter'
   return (
     <section aria-label="Season notice" className="on-dark bg-forest text-snow">
-      <div className="wrap grid gap-x-12 gap-y-7 py-9 md:grid-cols-[1fr_1fr_auto] md:items-center">
+      <div key={season} className="swap wrap grid gap-x-12 gap-y-7 py-9 md:grid-cols-[1fr_1fr_auto] md:items-center">
         {winter ? (
           <>
             <Day title="Cabins" when="Open seven days a week" note="Winter 2026/27: cabins 1, 2, 3, 4, 5 and 9" on={[1, 1, 1, 1, 1, 1, 1]} />

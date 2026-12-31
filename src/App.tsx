@@ -7,6 +7,7 @@ import { Hero, SeasonNotice } from './components/Hero'
 import { RequestStay } from './components/RequestStay'
 import { StayFinder } from './components/StayFinder'
 import type { Season } from './data/resort'
+import { useReveal } from './lib/useReveal'
 import { patchStay, seasonOf, today, type Stay } from './lib/stay'
 
 const initial = (): Stay => ({
@@ -17,6 +18,7 @@ const initial = (): Stay => ({
 export default function App() {
   const [stay, setStay] = useState(initial)
   const patch = useCallback((p: Partial<Stay>) => setStay((s) => patchStay(s, p)), [])
+  useReveal()
   const setSeason = (season: Season) => patch({ season })
   const choose = (unitId: string) => {
     patch({ unitId })

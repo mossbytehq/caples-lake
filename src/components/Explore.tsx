@@ -21,8 +21,8 @@ export function Explore() {
         </div>
         <div className="mt-10 grid gap-x-5 gap-y-10 lg:grid-cols-12">
           {tiles.map((t) => (
-            <article key={t.title} className={`min-w-0 ${t.span}`}>
-              <Photo name={t.photo.name} widths={[...t.photo.widths]} ratio={[...t.photo.ratio]} alt={t.alt} sizes="(min-width: 64rem) 55vw, 100vw" className="h-64 w-full rounded-2xl object-cover sm:h-80 lg:h-[23rem]" />
+            <article key={t.title} className={`group min-w-0 ${t.span}`}>
+              <div className="overflow-hidden rounded-2xl"><Photo name={t.photo.name} widths={[...t.photo.widths]} ratio={[...t.photo.ratio]} alt={t.alt} sizes="(min-width: 64rem) 55vw, 100vw" className="h-64 w-full object-cover transition-[scale] duration-700 ease-out group-hover:scale-[1.035] sm:h-80 lg:h-[23rem]" /></div>
               <Caption className="mt-2.5 text-soft">{t.caption}</Caption>
               <h3 className="mt-3">{t.title}</h3>
               <p className="mt-1.5 max-w-[36rem]">{t.text}</p>
@@ -77,7 +77,7 @@ export function Marina() {
             {rentals.map((r) => (
               <li key={r.name} className="flex items-baseline justify-between gap-4 border-b border-ink/15 py-3">
                 <span className="min-w-0"><span className="font-semibold">{r.name}</span><span className="block text-[0.95rem]">{r.seats}</span></span>
-                <span className="font-serif text-2xl tabular-nums text-forest">${r.prices[i]}</span>
+                <span key={hours} className="swap font-serif text-2xl tabular-nums text-forest">${r.prices[i]}</span>
               </li>
             ))}
           </ul>

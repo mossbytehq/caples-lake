@@ -92,7 +92,7 @@ function Card({ unit: u, season, choose }: { unit: Unit; season: Season; choose:
     [season === 'winter' ? 'Winter' : 'Summer', when],
   ]
   return (
-    <li className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-white">
+    <li className="rise flex min-w-0 flex-col overflow-hidden rounded-2xl bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgb(28_58_23/0.45)]">
       <div className="planks grid h-40 place-items-center px-5"><BedPlan unit={u} /></div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3>{u.name}</h3>
@@ -109,7 +109,7 @@ function Card({ unit: u, season, choose }: { unit: Unit; season: Season; choose:
         {u.flags.map((f) => <p key={f} className="mt-3 text-[0.95rem] leading-snug text-pine">{f}</p>)}
         <div className="mt-auto pt-5">
           {rates ? (
-            <dl className="grid grid-cols-3 border-t border-ink/15 pt-4">
+            <dl key={season} className="swap grid grid-cols-3 border-t border-ink/15 pt-4">
               {rates.map(([k, v]) => <div key={k} className="flex flex-col-reverse justify-end"><dt className="text-sm leading-tight text-soft">{k}</dt><dd className="font-serif text-[1.65rem] leading-tight tabular-nums">${v}</dd></div>)}
             </dl>
           ) : <p className="border-t border-ink/15 pt-4 font-serif text-[1.65rem] leading-tight">Request current rate</p>}

@@ -70,7 +70,7 @@ function Group({ title, items, choose }: { title: string; items: Match[]; choose
       <h3 className="!text-xl !font-medium text-forest">{title}</h3>
       <ul className="mt-2">
         {items.map(({ unit, reasons }) => (
-          <li key={unit.id} className="grid gap-x-6 gap-y-3 border-b border-ink/15 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+          <li key={unit.id} className="rise grid gap-x-6 gap-y-3 border-b border-ink/15 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
             <div className="min-w-0">
               <p className="text-lg font-semibold">{unit.name}</p>
               <p className="text-soft">
