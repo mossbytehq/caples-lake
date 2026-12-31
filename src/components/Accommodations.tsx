@@ -3,7 +3,7 @@ import { contact, discrepancies, seasons, units, type Bed, type Kind, type Seaso
 import { Segmented } from './ui'
 
 const size: Record<Bed, [number, number]> = { queen: [60, 80], double: [54, 75], single: [38, 75], futon: [54, 75] }
-const cover: Record<Bed, string> = { queen: '#234637', double: '#406b7d', single: '#75573b', futon: '#8a8f7c' }
+const cover: Record<Bed, string> = { queen: '#346936', double: '#509ef4', single: '#648b6b', futon: '#a9b5a8' }
 
 /** Beds drawn from above to relative scale, from the published bed list. */
 function BedPlan({ unit }: { unit: Unit }) {
@@ -21,13 +21,13 @@ function BedPlan({ unit }: { unit: Unit }) {
         const pw = (bw - 6 - (pillows - 1) * 3) / pillows
         return (
           <g key={i} transform={`translate(${left} 8)`}>
-            <rect x="3" y="4" width={bw} height={bh} rx="3" fill="#75573b" opacity=".35" />
-            <rect width={bw} height={bh} rx="3" fill="#fffdf6" />
+            <rect x="3" y="4" width={bw} height={bh} rx="3" fill="#1a5ca8" opacity=".3" />
+            <rect width={bw} height={bh} rx="3" fill="#fefefe" />
             {bed === 'futon'
-              ? <rect width={bw} height="11" rx="3" fill="#5c4530" />
-              : Array.from({ length: pillows }, (_, p) => <rect key={p} x={3 + p * (pw + 3)} y="4" width={pw} height="13" rx="3.500" fill="#ebe3d2" stroke="#d3bd9e" strokeWidth=".8" />)}
+              ? <rect width={bw} height="11" rx="3" fill="#4b574a" />
+              : Array.from({ length: pillows }, (_, p) => <rect key={p} x={3 + p * (pw + 3)} y="4" width={pw} height="13" rx="3.500" fill="#e9e8e9" stroke="#c4c8c4" strokeWidth=".8" />)}
             <path d={`M0 27h${bw}v${bh - 30}q0 3-3 3H3q-3 0-3-3z`} fill={cover[bed]} />
-            <path d={`M0 27h${bw}v7H0z`} fill="#fffdf6" opacity=".28" />
+            <path d={`M0 27h${bw}v7H0z`} fill="#fefefe" opacity=".28" />
           </g>
         )
       })}
@@ -60,7 +60,7 @@ export function Accommodations({ season, setSeason, choose }: { season: Season; 
           <a className="link" href={contact.lodging} target="_blank" rel="noreferrer">See the official lodging page<span className="sr-only">, opens in a new tab</span></a>
         </p>
 
-        <details className="mt-8 rounded-2xl bg-ivory p-5 sm:p-7">
+        <details className="mt-8 rounded-2xl bg-snow p-5 sm:p-7">
           <summary className="font-serif text-2xl leading-tight text-forest">Details to confirm with the resort</summary>
           <p className="mt-3 max-w-[44rem]">While preparing this concept we found places where the official pages differ or leave something open. We show them here instead of guessing.</p>
           <dl className="mt-5 grid gap-x-12 gap-y-4 md:grid-cols-2">
@@ -98,15 +98,15 @@ function Card({ unit: u, season, choose }: { unit: Unit; season: Season; choose:
         <h3>{u.name}</h3>
         {(u.accessible || u.dogs === 'yes' || off) && (
           <ul className="mt-2.5 flex flex-wrap gap-2 text-sm font-semibold">
-            {u.accessible && <li className="rounded bg-lake px-2.5 py-1 text-white">Listed as handicap accessible</li>}
-            {u.dogs === 'yes' && <li className="rounded bg-forest px-2.5 py-1 text-ivory">Dog-friendly</li>}
-            {off && <li className="rounded bg-sand px-2.5 py-1 text-ink">Not on winter list</li>}
+            {u.accessible && <li className="rounded bg-lake-deep px-2.5 py-1 text-white">Listed as handicap accessible</li>}
+            {u.dogs === 'yes' && <li className="rounded bg-forest px-2.5 py-1 text-snow">Dog-friendly</li>}
+            {off && <li className="rounded bg-mist px-2.5 py-1 text-ink">Not on winter list</li>}
           </ul>
         )}
         <dl className="mt-4 grid grid-cols-[4.6rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-[0.98rem]">
           {facts.map(([k, v]) => <div key={k} className="contents"><dt className="text-soft">{k}</dt><dd>{v}</dd></div>)}
         </dl>
-        {u.flags.map((f) => <p key={f} className="mt-3 text-[0.95rem] leading-snug text-timber">{f}</p>)}
+        {u.flags.map((f) => <p key={f} className="mt-3 text-[0.95rem] leading-snug text-pine">{f}</p>)}
         <div className="mt-auto pt-5">
           {rates ? (
             <dl className="grid grid-cols-3 border-t border-ink/15 pt-4">

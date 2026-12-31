@@ -36,17 +36,17 @@ export function RequestStay({ stay, patch }: { stay: Stay; patch: (p: Partial<St
   ]
 
   return (
-    <section id="request" className="on-dark band bg-forest text-ivory">
+    <section id="request" className="on-dark band bg-forest text-snow">
       <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div>
           <h2>Request a stay</h2>
           <p className="mt-5 max-w-[30rem] text-lg">Put your plans together and see the summary staff would work from. Availability and price are always confirmed by the resort.</p>
-          <p className="mt-6 max-w-[30rem] rounded-lg border border-ivory/45 p-4"><strong className="font-semibold">This is a demo.</strong> Nothing is sent or saved, no payment is taken, and it does not hold a cabin or room.</p>
+          <p className="mt-6 max-w-[30rem] rounded-lg border border-snow/45 p-4"><strong className="font-semibold">This is a demo.</strong> Nothing is sent or saved, no payment is taken, and it does not hold a cabin or room.</p>
           <p className="mt-6">To book for real, contact the resort:</p>
           <p className="mt-1"><a className="link" href={contact.phoneHref}>{contact.phone}</a><br /><a className="link break-words" href={`mailto:${contact.email}`}>{contact.email}</a></p>
         </div>
 
-        <div className="min-w-0 rounded-2xl bg-ivory p-5 text-ink sm:p-8 [&_:focus-visible]:outline-lake">
+        <div className="min-w-0 rounded-2xl bg-snow p-5 text-ink sm:p-8 [&_:focus-visible]:outline-lake-deep">
           {reviewing ? (
             <div ref={review} tabIndex={-1} aria-labelledby="review-title">
               <h3 id="review-title" className="!text-3xl">Your request summary</h3>
@@ -54,7 +54,7 @@ export function RequestStay({ stay, patch }: { stay: Stay; patch: (p: Partial<St
                 {rows.map(([k, v]) => <div key={k} className="grid gap-x-4 border-t border-ink/15 py-3 sm:grid-cols-[8.500rem_minmax(0,1fr)]"><dt className="text-soft">{k}</dt><dd className="min-w-0 whitespace-pre-wrap break-words font-medium">{v}</dd></div>)}
               </dl>
               {result && result.reasons.length > 0 && (
-                <div className="mt-3 rounded-lg bg-sand p-4">
+                <div className="mt-3 rounded-lg bg-mist p-4">
                   <p className="font-semibold">{result.status === 'no' ? 'This choice may not suit your plans' : 'Worth asking staff'}</p>
                   <ul className="mt-1 grid gap-1">{result.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
                 </div>
@@ -72,9 +72,15 @@ export function RequestStay({ stay, patch }: { stay: Stay; patch: (p: Partial<St
               {error && <p role="alert" className="mt-3 font-semibold text-[#8c2f1f]">Choose a check-in and checkout date to see your summary.</p>}
               <div className="mt-5">
                 <label className="label" htmlFor="request-unit">Preferred accommodation</label>
-                <select id="request-unit" className="field" value={stay.unitId} onChange={(e) => patch({ unitId: e.target.value })}>
+                <select id="request-unit" className="field select" value={stay.unitId} onChange={(e) => patch({ unitId: e.target.value })}>
                   <option value="">{fallback}</option>
-                  {units.map((u) => <option key={u.id} value={u.id}>{u.name}{u.maxGuests ? ` (up to ${u.maxGuests})` : ''}</option>)}
+                  {(['cabin', 'room'] as const).map((kind) => (
+                    <optgroup key={kind} label={kind === 'cabin' ? 'Cabins' : 'Lodge rooms'}>
+                      {units.filter((u) => u.kind === kind).map((u) => (
+                        <option key={u.id} value={u.id}>{u.name}{u.maxGuests ? `, up to ${u.maxGuests} guests` : ''}</option>
+                      ))}
+                    </optgroup>
+                  ))}
                 </select>
               </div>
               <label className="mt-5 flex min-h-11 items-start gap-3 font-semibold">

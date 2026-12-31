@@ -26,7 +26,7 @@ export default function App() {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-white focus:p-3">Skip to content</a>
-      <p className="bg-sand px-4 py-2 text-center text-[0.95rem] font-medium leading-snug text-ink">Independent website redesign concept by MossByte Agency. Not the official Caples Lake Resort website.</p>
+      <p className="bg-mist px-4 py-2 text-center text-[0.95rem] font-medium leading-snug text-ink">Independent website redesign concept by MossByte Agency. Not the official Caples Lake Resort website.</p>
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero season={stay.season} setSeason={setSeason} />

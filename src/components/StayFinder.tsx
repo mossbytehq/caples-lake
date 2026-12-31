@@ -24,7 +24,7 @@ export function StayFinder({ stay, patch, choose }: { stay: Stay; patch: (p: Par
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-12">
-          <form className="self-start rounded-2xl bg-sand p-5 sm:p-6 lg:sticky lg:top-24" onSubmit={(e) => e.preventDefault()} aria-label="Stay finder">
+          <form className="self-start rounded-2xl bg-mist p-5 sm:p-6 lg:sticky lg:top-24" onSubmit={(e) => e.preventDefault()} aria-label="Stay finder">
             <div className="grid gap-5">
               <Segmented legend="Season" name="finder-season" value={stay.season} onChange={(season) => patch({ season })}
                 options={[{ value: 'winter', label: 'Winter 26/27' }, { value: 'summer', label: 'Summer 27' }]} />
@@ -78,9 +78,9 @@ function Group({ title, items, choose }: { title: string; items: Match[]; choose
                 {unit.beds.length > 0 && `, ${unit.bedText}`}
                 {unit.accessible && ', listed as accessible'}
               </p>
-              {reasons.map((r) => <p key={r} className="mt-1.5 text-[0.98rem] text-timber">{r}</p>)}
+              {reasons.map((r) => <p key={r} className="mt-1.5 text-[0.98rem] text-pine">{r}</p>)}
             </div>
-            <button type="button" className="btn min-h-11 justify-self-start border border-forest px-5 py-2 text-forest hover:bg-forest hover:text-ivory" onClick={() => choose(unit.id)}>
+            <button type="button" className="btn min-h-11 justify-self-start border border-forest px-5 py-2 text-forest hover:bg-forest hover:text-snow" onClick={() => choose(unit.id)}>
               Request<span className="sr-only"> {unit.name}</span>
             </button>
           </li>
@@ -101,7 +101,7 @@ function Policies({ stay, patch }: { stay: Stay; patch: (p: Partial<Stay>) => vo
   if (stay.preference !== 'cabin') rules.push('Lodge rooms: two nights, or three on holiday weekends. Linens included.')
   if (stay.dogs > 0) rules.push('Dogs: $25 per night each, in dog-friendly cabins only. Bring blankets as well as linens.')
   return (
-    <div className="mt-6 border-t border-timber/35 pt-5">
+    <div className="mt-6 border-t border-pine/35 pt-5">
       <p className="font-semibold">Rules for this stay</p>
       <ul className="mt-2 grid gap-1.5 text-[0.98rem]">{rules.map((r) => <li key={r}>{r}</li>)}</ul>
       <label className="mt-4 flex min-h-11 items-start gap-3 font-semibold">

@@ -36,15 +36,15 @@ export function Explore() {
 
 export function Dining() {
   return (
-    <section id="dining" className="on-dark relative isolate overflow-hidden bg-[#241f2a] text-ivory">
+    <section id="dining" className="on-dark relative isolate overflow-hidden bg-[#1c3a17] text-snow">
       <Photo name="dusk" widths={[1000, 2000]} ratio={[2000, 1395]} sizes="100vw" alt="Dusk over Caples Lake, the sky fading from violet to rose behind dark pines" className="absolute inset-0 -z-10 h-full w-full object-cover object-[60%_40%]" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#1c1922]/90 via-[#1c1922]/65 to-[#1c1922]/20" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#11240d]/90 via-[#11240d]/65 to-[#11240d]/20" />
       <div className="wrap band">
         <h2 className="max-w-[14ch]">Dinner as the light leaves the lake</h2>
         <p className="mt-5 max-w-[34rem] text-lg">The Niccoli family and Chef Peter welcome guests and neighbors to the restaurant, with a more casual menu in the lounge.</p>
         <dl className="mt-9 grid max-w-2xl gap-6 sm:grid-cols-2">
-          <div className="border-t border-ivory/45 pt-4"><dt className="font-serif text-2xl">Restaurant</dt><dd className="mt-1.5">Thursday to Sunday<br />5:00 to 9:30 pm</dd></div>
-          <div className="border-t border-ivory/45 pt-4"><dt className="font-serif text-2xl">Lounge</dt><dd className="mt-1.5">Thursday to Sunday<br />3:00 to 9:30 pm, first-come seating</dd></div>
+          <div className="border-t border-snow/45 pt-4"><dt className="font-serif text-2xl">Restaurant</dt><dd className="mt-1.5">Thursday to Sunday<br />5:00 to 9:30 pm</dd></div>
+          <div className="border-t border-snow/45 pt-4"><dt className="font-serif text-2xl">Lounge</dt><dd className="mt-1.5">Thursday to Sunday<br />3:00 to 9:30 pm, first-come seating</dd></div>
         </dl>
         <p className="mt-6 max-w-[36rem]">Winter 2026/27 hours. Last seating is 8:30 pm. Holidays and storms change the schedule, so call before you drive. Reservations are not required for the dining room, but highly recommended.</p>
         <div className="mt-7 flex flex-wrap gap-3">
@@ -61,21 +61,21 @@ export function Marina() {
   const [hours, setHours] = useState<number>(4)
   const i = rentalHours.findIndex((h) => h === hours)
   return (
-    <section id="marina" className="on-dark bg-lake text-white">
+    <section id="marina" className="bg-lake text-ink">
       <div className="grid lg:grid-cols-2">
         <figure className="relative h-80 sm:h-[28rem] lg:sticky lg:top-[4.5rem] lg:h-[calc(100svh-4.5rem)]">
           <Photo name="kayaks" widths={[900, 1800]} ratio={[1800, 1200]} sizes="(min-width: 64rem) 90vw, 100vw" alt="Yellow and orange kayaks lined up on a lake beach below bare mountains" className="absolute inset-0 h-full w-full object-cover object-[68%_100%]" />
-          <figcaption className="absolute bottom-0 left-0 m-4 max-w-[80%] rounded bg-forest-deep px-3 py-1.5 text-sm leading-snug">Illustrative photo: June Lake, California. Not Caples Lake Resort.</figcaption>
+          <figcaption className="absolute bottom-0 left-0 m-4 max-w-[80%] rounded bg-forest-deep px-3 py-1.5 text-sm leading-snug text-snow">Illustrative photo: June Lake, California. Not Caples Lake Resort.</figcaption>
         </figure>
         <div className="px-[clamp(1.125rem,4vw,4rem)] py-[clamp(4rem,8vw,7rem)] lg:max-w-[40rem]">
           <h2>Take a boat out from the marina</h2>
           <p className="mt-5 text-lg">Kayaks, paddleboards, fishing boats and pontoons, plus a store and a boat launch. Lodging guests get 10% off rentals.</p>
           <div className="mt-8">
-            <Segmented dark legend="How long on the water?" name="hours" value={hours} onChange={setHours} options={rentalHours.map((h) => ({ value: h as number, label: `${h} hr` }))} />
+            <Segmented legend="How long on the water?" name="hours" value={hours} onChange={setHours} options={rentalHours.map((h) => ({ value: h as number, label: `${h} hr` }))} />
           </div>
           <ul className="mt-5" aria-live="polite">
             {rentals.map((r) => (
-              <li key={r.name} className="flex items-baseline justify-between gap-4 border-b border-white/35 py-3">
+              <li key={r.name} className="flex items-baseline justify-between gap-4 border-b border-ink/30 py-3">
                 <span className="min-w-0"><span className="font-semibold">{r.name}</span><span className="block text-[0.95rem]">{r.seats}</span></span>
                 <span className="font-serif text-2xl tabular-nums">${r.prices[i]}</span>
               </li>

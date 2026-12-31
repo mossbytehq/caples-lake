@@ -9,14 +9,14 @@ const views = {
 
 export function Hero({ season, setSeason }: { season: Season; setSeason: (s: Season) => void }) {
   return (
-    <section id="top" className="on-dark relative isolate flex min-h-[min(46rem,calc(100svh-7rem))] flex-col justify-end overflow-hidden bg-forest-deep text-ivory">
+    <section id="top" className="on-dark relative isolate flex min-h-[min(46rem,calc(100svh-7rem))] flex-col justify-end overflow-hidden bg-forest-deep text-snow">
       {(['winter', 'summer'] as const).map((key) => (
         <div key={key} aria-hidden={season !== key} className={`absolute inset-x-0 bottom-0 -top-[14%] -z-10 transition-opacity duration-700 ${season === key ? 'opacity-100' : 'opacity-0'}`}>
           <Photo {...views[key]} widths={[1200, 2400]} sizes="(max-aspect-ratio: 1/1) 180vw, 100vw" eager={key === 'winter'} className={`h-full w-full object-cover ${views[key].pos}`} />
         </div>
       ))}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#10211b]/90 via-[#10211b]/45 to-transparent" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#10211b]/65 via-[#10211b]/25 to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#11240d]/90 via-[#11240d]/45 to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#11240d]/65 via-[#11240d]/25 to-transparent" />
       <div className="wrap pb-8 pt-40 sm:pb-10">
         <h1 className="max-w-[13ch] text-[clamp(2.9rem,1.8rem+4.4vw,5.5rem)] leading-[0.97] tracking-[-0.025em]">
           Your escape to the California Alps.
@@ -28,7 +28,7 @@ export function Hero({ season, setSeason }: { season: Season; setSeason: (s: Sea
           <a href="#stay" className="btn btn-ivory">Find your stay</a>
           <a href="#explore" className="btn btn-line">Explore the resort</a>
         </div>
-        <div className="mt-10 flex flex-wrap items-end justify-between gap-5 border-t border-ivory/35 pt-5">
+        <div className="mt-10 flex flex-wrap items-end justify-between gap-5 border-t border-snow/35 pt-5">
           <div className="w-60 max-w-full">
             <Segmented dark hideLegend legend="See the lake in" name="hero-season" value={season} onChange={setSeason}
               options={[{ value: 'winter', label: 'Winter' }, { value: 'summer', label: 'Summer' }]} />
@@ -43,7 +43,7 @@ export function Hero({ season, setSeason }: { season: Season; setSeason: (s: Sea
 export function SeasonNotice({ season }: { season: Season }) {
   const winter = season === 'winter'
   return (
-    <section aria-label="Season notice" className="on-dark bg-forest text-ivory">
+    <section aria-label="Season notice" className="on-dark bg-forest text-snow">
       <div className="wrap grid gap-x-12 gap-y-7 py-9 md:grid-cols-[1fr_1fr_auto] md:items-center">
         {winter ? (
           <>
@@ -56,7 +56,7 @@ export function SeasonNotice({ season }: { season: Season }) {
             <div><p className="font-serif text-2xl">Lodge rooms</p><p className="mt-1">Two nights, three on holiday weekends. Ask which days are open in summer.</p></div>
           </>
         )}
-        <div className="md:border-l md:border-ivory/30 md:pl-10">
+        <div className="md:border-l md:border-snow/30 md:pl-10">
           <p>Driving up?</p>
           <a className="link" href={contact.road} target="_blank" rel="noreferrer">Highway 88 conditions<span className="sr-only"> from Caltrans, opens in a new tab</span></a>
         </div>
@@ -72,7 +72,7 @@ function Day({ title, when, note, on }: { title: string; when: string; note: str
       <p className="mt-1 font-semibold">{when}</p>
       <div aria-hidden="true" className="mt-3 flex max-w-72 gap-1.5">
         {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
-          <span key={i} className={`grid h-9 flex-1 place-items-center rounded text-sm font-semibold ${on[i] ? 'bg-ivory text-forest' : 'border border-ivory/35 text-ivory/70'}`}>{d}</span>
+          <span key={i} className={`grid h-9 flex-1 place-items-center rounded text-sm font-semibold ${on[i] ? 'bg-snow text-forest' : 'border border-snow/35 text-snow/70'}`}>{d}</span>
         ))}
       </div>
       <p className="mt-2.5 text-[0.95rem]">{note}</p>

@@ -29,14 +29,14 @@ export function Segmented<T extends string | number>({ legend, name, value, opti
   return (
     <fieldset className="min-w-0">
       <legend className={hideLegend ? 'sr-only' : 'label'}>{legend}</legend>
-      <div className={`flex w-full rounded-lg border p-1 ${dark ? 'border-ivory/40' : 'border-soft/60 bg-white'}`}>
+      <div className={`flex w-full rounded-lg border p-1 ${dark ? 'border-snow/40' : 'border-soft/60 bg-white text-ink'}`}>
         {options.map((o) => (
           <label
             key={o.value}
             className={`relative flex min-h-10 flex-1 cursor-pointer items-center justify-center rounded-md px-2.5 text-center text-[0.95rem] font-semibold leading-tight transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 ${
               dark
-                ? 'text-ivory has-[:focus-visible]:outline-ivory has-[:checked]:bg-ivory has-[:checked]:text-forest'
-                : 'text-ink has-[:focus-visible]:outline-lake has-[:checked]:bg-forest has-[:checked]:text-ivory'
+                ? 'text-snow has-[:focus-visible]:outline-snow has-[:checked]:bg-snow has-[:checked]:text-forest'
+                : 'text-ink has-[:focus-visible]:outline-lake-deep has-[:checked]:bg-forest has-[:checked]:text-snow'
             }`}
           >
             <input
@@ -58,7 +58,7 @@ export function Segmented<T extends string | number>({ legend, name, value, opti
 export function Stepper({ label, value, min, max, onChange }: {
   label: string; value: number; min: number; max: number; onChange: (n: number) => void
 }) {
-  const btn = 'grid h-11 w-11 shrink-0 place-items-center rounded-md text-xl font-semibold text-forest hover:bg-sand disabled:opacity-35 disabled:hover:bg-transparent'
+  const btn = 'grid h-11 w-11 shrink-0 place-items-center rounded-md text-xl font-semibold text-forest hover:bg-mist disabled:opacity-35 disabled:hover:bg-transparent'
   return (
     <div role="group" aria-label={label}>
       <span className="label" aria-hidden="true">{label}</span>

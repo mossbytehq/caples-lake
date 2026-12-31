@@ -19,13 +19,10 @@ export function Header() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-forest/15 bg-ivory">
+    <header className="sticky top-0 z-40 border-b border-forest/15 bg-snow">
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
         <a href="#top" className="flex min-w-0 items-center gap-2.5 text-forest">
-          <svg viewBox="0 0 40 32" className="h-8 w-10 shrink-0" aria-hidden="true">
-            <path d="M2 21 13 6l6 8 6-11 13 18z" fill="currentColor" />
-            <path d="M2 25.500h36M8 30h24" stroke="#406b7d" strokeWidth="2" strokeLinecap="round" />
-          </svg>
+          <img src={`${import.meta.env.BASE_URL}images/logo.png`} width="190" height="163" alt="" className="h-[3.75rem] w-auto shrink-0" />
           <span className="font-serif text-[1.3rem] leading-none sm:text-2xl">Caples Lake Resort</span>
         </a>
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
@@ -42,7 +39,7 @@ export function Header() {
           {open ? 'Close' : 'Menu'}
         </button>
       </div>
-      <nav id="mobile-menu" aria-label="Main" hidden={!open} className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-forest/15 bg-ivory shadow-lg lg:hidden">
+      <nav id="mobile-menu" aria-label="Main" hidden={!open} className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-forest/15 bg-snow shadow-lg lg:hidden">
         <div className="wrap grid pb-6 pt-2">
           {links.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)} className="border-b border-forest/15 py-3.5 font-serif text-2xl">{label}</a>
