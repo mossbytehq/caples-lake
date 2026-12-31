@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { units } from '../data/resort'
-import { dateConcerns, evaluate, minimumNights, nightsOf, patchStay, seasonOf, today, type Stay } from './stay'
+import { datesHoldSeason, dateConcerns, evaluate, minimumNights, nightsOf, patchStay, seasonOf, today, type Stay } from './stay'
 
 const base: Stay = { season: 'winter', checkIn: '', checkOut: '', guests: 2, dogs: 0, preference: 'any', unitId: '', shortGap: false, notes: '' }
 const ids = (stay: Stay, status: string) => units.map((u) => evaluate(u, stay)).filter((m) => m.status === status).map((m) => m.unit.id)
@@ -63,7 +63,18 @@ describe('keeping dates and season together', () => {
   it('repairs a checkout before check-in', () => {
     expect(patchStay({ ...base, checkIn: '2027-02-02', checkOut: '2027-02-04' }, { checkIn: '2027-02-10' }).checkOut).toBe('2027-02-12')
   })
-  it('clears dates that contradict a chosen season', () => {
-    expect(patchStay({ ...base, checkIn: '2027-02-02', checkOut: '2027-02-04' }, { season: 'summer' }).checkIn).toBe('')
+  it('keeps dates and season when a clashing season is chosen', () => {
+    const stay = { ...base, checkIn: '2027-02-02', checkOut: '2027-02-04' }
+    expect(patchStay(stay, { season: 'summer' })).toEqual(stay)
+    expect(datesHoldSeason(stay, 'summer')).toBe(true)
+    expect(datesHoldSeason(stay, 'winter')).toBe(false)
+  })
+  it('switches season once the guest clears the dates', () => {
+    const stay = { ...base, checkIn: '2027-02-02', checkOut: '2027-02-04' }
+    expect(patchStay(stay, { checkIn: '', checkOut: '', season: 'summer' })).toMatchObject({ season: 'summer', checkIn: '', checkOut: '' })
+  })
+  it('switches freely without dates or outside both seasons', () => {
+    expect(patchStay(base, { season: 'summer' }).season).toBe('summer')
+    expect(patchStay({ ...base, checkIn: '2027-05-01', checkOut: '2027-05-04' }, { season: 'summer' }).season).toBe('summer')
   })
 })

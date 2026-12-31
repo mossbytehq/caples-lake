@@ -1,7 +1,8 @@
 import { units } from '../data/resort'
 import { evaluate, formatDate, nightsOf, type Match, type Preference, type Stay } from '../lib/stay'
 import { StayFields } from './StayFields'
-import { Segmented } from './ui'
+import { SeasonPicker } from './SeasonPicker'
+import { Disclosure, Segmented } from './ui'
 
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
 
@@ -26,8 +27,7 @@ export function StayFinder({ stay, patch, choose }: { stay: Stay; patch: (p: Par
         <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-12">
           <form className="self-start rounded-2xl bg-mist p-5 sm:p-6 lg:sticky lg:top-24" onSubmit={(e) => e.preventDefault()} aria-label="Stay finder">
             <div className="grid gap-5">
-              <Segmented legend="Season" name="finder-season" value={stay.season} onChange={(season) => patch({ season })}
-                options={[{ value: 'winter', label: 'Winter 26/27' }, { value: 'summer', label: 'Summer 27' }]} />
+              <SeasonPicker name="finder-season" legend="Season" labels={{ winter: 'Winter 26/27', summer: 'Summer 27' }} stay={stay} patch={patch} />
               <div className="grid grid-cols-1 gap-x-3 gap-y-5 min-[380px]:grid-cols-2"><StayFields id="finder" stay={stay} patch={patch} /></div>
               <Segmented<Preference> legend="I would like" name="finder-kind" value={stay.preference} onChange={(preference) => patch({ preference })}
                 options={[{ value: 'any', label: 'Either' }, { value: 'cabin', label: 'Cabin' }, { value: 'room', label: 'Room' }]} />
@@ -48,12 +48,11 @@ export function StayFinder({ stay, patch, choose }: { stay: Stay; patch: (p: Par
             {matches.length > 0 && <Group title="Fits the published rules" items={matches} choose={choose} />}
             {confirm.length > 0 && <Group title="Possible, with a question for staff" items={confirm} choose={choose} />}
             {no.length > 0 && (
-              <details className="mt-7">
-                <summary className="min-h-11 py-2 font-semibold text-forest">Why {no.length} {no.length === 1 ? 'option is' : 'options are'} not shown</summary>
+              <Disclosure className="mt-7" summary={<>Why {no.length} {no.length === 1 ? 'option is' : 'options are'} not shown</>}>
                 <ul className="mt-2 grid gap-2 text-soft">
                   {no.map((m) => <li key={m.unit.id}><span className="font-semibold text-ink">{m.unit.name}.</span> {m.reasons[0]}</li>)}
                 </ul>
-              </details>
+              </Disclosure>
             )}
           </div>
         </div>
@@ -101,10 +100,11 @@ function Policies({ stay, patch }: { stay: Stay; patch: (p: Partial<Stay>) => vo
   if (stay.preference !== 'cabin') rules.push('Lodge rooms: two nights, or three on holiday weekends. Linens included.')
   if (stay.dogs > 0) rules.push('Dogs: $25 per night each, in dog-friendly cabins only. Bring blankets as well as linens.')
   return (
-    <div className="mt-6 border-t border-pine/35 pt-5">
-      <p className="font-semibold">Rules for this stay</p>
-      <ul className="mt-2 grid gap-1.5 text-[0.98rem]">{rules.map((r) => <li key={r}>{r}</li>)}</ul>
-      <label className="mt-4 flex min-h-11 items-start gap-3 font-semibold">
+    <div className="mt-6 border-t border-pine/35 pt-3">
+      <Disclosure summary="Rules for this stay">
+        <ul className="grid gap-1.5 pb-2 text-[0.98rem]">{rules.map((r) => <li key={r}>{r}</li>)}</ul>
+      </Disclosure>
+      <label className="mt-2 flex min-h-11 items-start gap-3 font-semibold">
         <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-forest" checked={stay.shortGap} onChange={(e) => patch({ shortGap: e.target.checked })} />
         <span>I could take a shorter gap between bookings</span>
       </label>

@@ -126,7 +126,13 @@ export function evaluate(unit: Unit, stay: Stay): Match {
   return { unit, status: reasons.length ? 'confirm' : 'match', reasons }
 }
 
-/** Keep dates and season in step whichever one the guest changes. */
+/** True when the chosen check-in belongs to the other season, so the season cannot simply switch. */
+export function datesHoldSeason(stay: Stay, wanted: Season): boolean {
+  const actual = seasonOf(stay.checkIn)
+  return actual !== null && actual !== wanted
+}
+
+/** Keep dates and season in step. Dates win: they are only ever cleared when the guest asks. */
 export function patchStay(stay: Stay, patch: Partial<Stay>): Stay {
   const next = { ...stay, ...patch }
   if (patch.checkIn) {
@@ -135,12 +141,6 @@ export function patchStay(stay: Stay, patch: Partial<Stay>): Stay {
   } else if (patch.checkOut && next.checkIn && next.checkOut <= next.checkIn) {
     next.checkOut = addDays(next.checkIn, 1)
   }
-  if (patch.season && next.checkIn) {
-    const actual = seasonOf(next.checkIn)
-    if (actual && actual !== patch.season) {
-      next.checkIn = ''
-      next.checkOut = ''
-    }
-  }
+  if (patch.season && datesHoldSeason(next, patch.season)) next.season = stay.season
   return next
 }

@@ -1,13 +1,16 @@
 import type { Season } from '../data/resort'
 import { contact } from '../data/resort'
-import { Caption, Photo, Segmented } from './ui'
+import type { Stay } from '../lib/stay'
+import { SeasonPicker } from './SeasonPicker'
+import { Caption, Photo } from './ui'
 
 const views = {
   winter: { name: 'lake-winter', ratio: [2400, 1350] as [number, number], pos: 'object-[42%_50%]', alt: 'Frozen, snow-covered Caples Lake framed by pines, with Round Top catching low sun', caption: 'Caples Lake in January, seen from Highway 88' },
   summer: { name: 'lake-summer', ratio: [2400, 880] as [number, number], pos: 'object-[48%_50%]', alt: 'Deep blue Caples Lake below the snow-streaked peaks of the Carson Range', caption: 'Caples Lake in early summer, seen from Highway 88' },
 }
 
-export function Hero({ season, setSeason }: { season: Season; setSeason: (s: Season) => void }) {
+export function Hero({ stay, patch }: { stay: Stay; patch: (p: Partial<Stay>) => void }) {
+  const season = stay.season
   return (
     <section id="top" className="on-dark relative isolate flex min-h-[min(46rem,calc(100svh-7rem))] flex-col justify-end overflow-hidden bg-forest-deep text-snow">
       {(['winter', 'summer'] as const).map((key) => (
@@ -29,9 +32,8 @@ export function Hero({ season, setSeason }: { season: Season; setSeason: (s: Sea
           <a href="#explore" className="btn btn-line">Explore the resort</a>
         </div>
         <div className="mt-10 flex flex-wrap items-end justify-between gap-5 border-t border-snow/35 pt-5">
-          <div className="w-60 max-w-full">
-            <Segmented dark hideLegend legend="See the lake in" name="hero-season" value={season} onChange={setSeason}
-              options={[{ value: 'winter', label: 'Winter' }, { value: 'summer', label: 'Summer' }]} />
+          <div className="w-80 max-w-full">
+            <SeasonPicker dark name="hero-season" legend="See the lake in" labels={{ winter: 'Winter', summer: 'Summer' }} stay={stay} patch={patch} />
           </div>
           <Caption>{views[season].caption}. <a href="#credits" className="underline underline-offset-4">Photo credits</a></Caption>
         </div>

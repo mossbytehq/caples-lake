@@ -60,6 +60,22 @@ export function Segmented<T extends string | number>({ legend, name, value, opti
   )
 }
 
+export function Disclosure({ summary, children, className = '', summaryClass = 'font-semibold text-forest' }: {
+  summary: ReactNode; children: ReactNode; className?: string; summaryClass?: string
+}) {
+  return (
+    <details className={`group/d ${className}`}>
+      <summary className={`flex min-h-11 list-none items-center justify-between gap-3 rounded [&::-webkit-details-marker]:hidden ${summaryClass}`}>
+        <span>{summary}</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" className="h-4 w-4 shrink-0 transition-[rotate] duration-300 group-open/d:rotate-180">
+          <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </summary>
+      {children}
+    </details>
+  )
+}
+
 export function Stepper({ label, value, min, max, onChange }: {
   label: string; value: number; min: number; max: number; onChange: (n: number) => void
 }) {

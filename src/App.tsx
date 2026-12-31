@@ -6,7 +6,6 @@ import { Header } from './components/Header'
 import { Hero, SeasonNotice } from './components/Hero'
 import { RequestStay } from './components/RequestStay'
 import { StayFinder } from './components/StayFinder'
-import type { Season } from './data/resort'
 import { useReveal } from './lib/useReveal'
 import { patchStay, seasonOf, today, type Stay } from './lib/stay'
 
@@ -19,7 +18,6 @@ export default function App() {
   const [stay, setStay] = useState(initial)
   const patch = useCallback((p: Partial<Stay>) => setStay((s) => patchStay(s, p)), [])
   useReveal()
-  const setSeason = (season: Season) => patch({ season })
   const choose = (unitId: string) => {
     patch({ unitId })
     document.getElementById('request')?.scrollIntoView()
@@ -31,10 +29,10 @@ export default function App() {
       <p className="bg-mist px-4 py-2 text-center text-[0.95rem] font-medium leading-snug text-ink">Independent website redesign concept by MossByte Agency. Not the official Caples Lake Resort website.</p>
       <Header />
       <main id="main" tabIndex={-1}>
-        <Hero season={stay.season} setSeason={setSeason} />
+        <Hero stay={stay} patch={patch} />
         <SeasonNotice season={stay.season} />
         <StayFinder stay={stay} patch={patch} choose={choose} />
-        <Accommodations season={stay.season} setSeason={setSeason} choose={choose} />
+        <Accommodations stay={stay} patch={patch} choose={choose} />
         <Dining />
         <Marina />
         <Explore />
